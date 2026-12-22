@@ -33,10 +33,67 @@
 }
 
 
-/* TERRAVIQ service-card image update */
-.service-card{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0;}
-.service-card .service-image{display:block;width:100%;height:auto;aspect-ratio:1.19/1;object-fit:cover;object-position:center;border-bottom:1px solid var(--line);margin:0;}
-.service-card .service-card-content{padding:22px 25px 48px;}
-.service-card .service-card-content h3{margin-top:0;}
-.service-card .card-arrow{right:22px;bottom:20px;}
-@media(max-width:650px){.service-card .service-card-content{padding:17px 17px 45px;}.service-card .service-image{aspect-ratio:1.15/1;}}
+/* TERRAVIQ service cards — image-led layout */
+.services-preview .service-grid {
+  align-items: stretch;
+  gap: 16px;
+}
+.services-preview .service-card {
+  min-height: 0;
+  padding: 0 0 52px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #102538 0%, #0b1c2b 100%);
+  border: 1px solid rgba(0, 207, 235, .32);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .14);
+}
+.services-preview .service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 220, 245, .8);
+  box-shadow: 0 14px 34px rgba(0, 190, 225, .12);
+}
+.services-preview .service-card .service-image {
+  display: block;
+  width: 100%;
+  height: clamp(145px, 13vw, 190px);
+  flex: 0 0 auto;
+  object-fit: cover;
+  object-position: center;
+  margin: 0;
+  border: 0;
+  background: #071725;
+}
+.services-preview .service-card-content {
+  padding: 20px 22px 0;
+}
+.services-preview .service-card h3 {
+  margin: 0 0 10px;
+  color: #f3f8fc;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.3;
+}
+.services-preview .service-card p {
+  margin: 0;
+  color: #b7c9d8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.services-preview .service-card .card-index {
+  display: none;
+}
+.services-preview .service-card .card-arrow {
+  right: 21px;
+  bottom: 18px;
+  font-size: 20px;
+}
+@media (max-width: 900px) {
+  .services-preview .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .services-preview .service-card .service-image { height: 190px; }
+}
+@media (max-width: 560px) {
+  .services-preview .service-grid { grid-template-columns: 1fr; gap: 15px; }
+  .services-preview .service-card .service-image { height: 210px; }
+  .services-preview .service-card-content { padding: 18px 19px 0; }
+}

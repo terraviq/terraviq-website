@@ -57,7 +57,7 @@
 
 /* TERRAVIQ — reference-matched Who We Are section */
 .who-section{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.55fr) minmax(285px,.92fr);align-items:center;gap:clamp(26px,3.4vw,64px);min-height:650px;padding:86px clamp(38px,4.3vw,82px) 110px;background:radial-gradient(ellipse at 10% 48%,rgba(0,179,218,.12),transparent 32%),linear-gradient(110deg,#031521 0%,#061824 54%,#031521 100%)}
-.who-visual{position:absolute;z-index:-1;left:0;top:0;bottom:0;width:30.5%;overflow:hidden;mask-image:linear-gradient(90deg,#000 70%,transparent 100%)}
+.who-visual{position:absolute;z-index:0;left:0;top:0;bottom:0;width:30.5%;overflow:hidden;mask-image:linear-gradient(90deg,#000 70%,transparent 100%)}
 .who-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% center;filter:saturate(1.08) contrast(1.04)}
 .who-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#061824 100%),linear-gradient(0deg,rgba(1,14,24,.38),transparent 36%)}
 .who-label{position:absolute;top:38px;left:7.4%;z-index:2;color:#32d4eb;font:600 12px var(--display);letter-spacing:2.2px;white-space:nowrap}
@@ -86,3 +86,9 @@
 .who-stat{grid-template-columns:76px 58px minmax(90px,1fr);gap:13px;}
 @media(max-width:1120px){.who-section{grid-template-columns:minmax(190px,.78fr) minmax(0,1.7fr);}.who-copy h2{font-size:clamp(38px,4.6vw,54px);}.who-icon{width:42px;height:42px;}}
 @media(max-width:720px){.who-section{grid-template-columns:1fr;}.who-copy h2{font-size:clamp(34px,9vw,46px);}.who-icon{width:42px;height:42px;}}
+
+/* Ensure the Who We Are visual remains visible above the section background. */
+.who-section .who-visual{z-index:0;pointer-events:none;}
+.who-section .who-label,.who-section .who-copy,.who-section .who-aside{position:relative;z-index:2;}
+.who-section .who-terrain{z-index:1;}
+.who-section .who-visual img{display:block;opacity:1;}

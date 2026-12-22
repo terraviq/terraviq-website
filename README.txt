@@ -1,18 +1,5 @@
-TERRAVIQ service card image fix
+TERRAVIQ website update — full-bleed service card imagery
 
-This package fixes the broken image paths shown in your screenshot.
-It uses the four exact crops from your reference image and places the image files
-in the repository root, so the HTML references them directly (no assets folder needed).
+Upload the CONTENTS of this folder to the root of your GitHub repository (replace existing files when prompted). Keep the assets folder in the repository root. Cloudflare Pages should deploy automatically after the commit.
 
-In GitHub, replace:
-- index.html
-- styles.css
-
-Then upload these four image files to the SAME repository root (same level as index.html):
-- surveying-geomatics.webp
-- gis-spatial-analytics.webp
-- remote-sensing.webp
-- 3d-mapping-modelling.webp
-
-Do not put these four images inside an assets folder for this version.
-Commit the changes. Cloudflare Pages will redeploy automatically.
+All four service card images use a matching 3:2 aspect ratio and 2048 × 1365 pixels. The three replacement images fill the frame edge-to-edge without letterboxing or dark empty margins.
